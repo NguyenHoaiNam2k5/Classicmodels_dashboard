@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Classicmodels Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <h1>Classicmodels Dashboard</h1>
+    </header>
+
+    <div class="container">
+      <div class="sidebar">
+        <button class="tab-btn active" data-tab="dashboard">Dashboard</button>
+        <button class="tab-btn" data-tab="customers">Customers</button>
+        <button class="tab-btn" data-tab="products">Products</button>
+      </div>
+
+      <div class="main-content">
+        <div id="tab-dashboard" class="tab active">
+          <div class="controls">
+            <label>
+              <span class="group-label">Group by:</span>
+              <select id="group_by">
+                <option value="month">Month</option>
+                <option value="year">Year</option>
+                <option value="customer">Customer</option>
+                <option value="product">Product</option>
+              </select>
+            </label>
+            <label>Start date: <input type="date" id="start_date" /></label>
+            <label>End date: <input type="date" id="end_date" /></label>
+            <button id="run">Run</button>
+          </div>
+
+          <div class="main-grid">
+            <div class="main-area">
+              <div id="chart-wrap">
+                <canvas id="chart"></canvas>
+              </div>
+
+              <h2>Pivot / Data</h2>
+              <div id="table-wrap"></div>
+            </div>
+
+            <aside class="right-panel">
+              <div class="pie-card small">
+                <h3>Top products (by sales)</h3>
+                <canvas id="pie-products"></canvas>
+              </div>
+              <div class="pie-card small">
+                <h3>Top customers (by sales)</h3>
+                <canvas id="pie-customers"></canvas>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <div id="tab-customers" class="tab">
+          <div class="tab-header">
+            <div>
+              <strong>Customers</strong>
+              <div class="stat-boxes">
+                <div id="customers-count" class="stat-box">Loading...</div>
+                <div id="customers-total" class="stat-box">Loading...</div>
+              </div>
+            </div>
+            <div>
+              <input id="customers-filter" placeholder="Search customers" />
+              <select id="customers-city">
+                <option value="">All cities</option>
+              </select>
+              <select id="customers-country">
+                <option value="">All countries</option>
+              </select>
+              <button id="customers-refresh">Refresh</button>
+            </div>
+          </div>
+          <div id="customers-list"></div>
+        </div>
+
+        <div id="tab-products" class="tab">
+          <div class="tab-header">
+            <div>
+              <strong>Products</strong>
+              <div class="stat-boxes">
+                <div id="products-count" class="stat-box">Loading...</div>
+                <div id="products-total" class="stat-box">Loading...</div>
+              </div>
+            </div>
+            <div>
+              <input id="products-filter" placeholder="Search products" />
+              <select id="products-line">
+                <option value="">All lines</option>
+              </select>
+              <button id="products-refresh">Refresh</button>
+            </div>
+          </div>
+          <div id="products-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

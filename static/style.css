@@ -1,0 +1,289 @@
+/* Dark sidebar layout with green accents */
+:root {
+  --bg-page: #000000;
+  --panel: #07131a;
+  --main-bg: #071823;
+  --text: #e8f8ea; /* pale text */
+  --muted: #9fb7a8;
+  --accent: #2ecc71; /* green */
+  --accent-strong: #1fa65a;
+  --btn-text: #05290f;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+body {
+  background: var(--bg-page);
+  color: var(--text);
+  font-family: Inter, Arial, Helvetica, sans-serif;
+}
+
+/* Header */
+.site-header {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 64px;
+  background: #06121a;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  z-index: 1200;
+}
+.site-header h1 {
+  margin: 0;
+  color: var(--accent);
+  font-size: 20px;
+}
+
+.container {
+  display: block;
+  max-width: 100%;
+  margin: 0;
+  padding-top: 64px;
+}
+
+/* Left sidebar (fixed) */
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 64px;
+  bottom: 0;
+  width: 220px;
+  background: var(--panel);
+  padding: 16px;
+  box-sizing: border-box;
+  overflow: auto;
+}
+.sidebar .tab-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  margin-bottom: 6px;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+.sidebar .tab-btn:hover {
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--text);
+}
+.sidebar .tab-btn.active {
+  background: linear-gradient(90deg, var(--accent-strong), var(--accent));
+  color: var(--btn-text);
+}
+
+/* Main content area */
+.main-content {
+  margin-left: 220px;
+  padding: 24px 28px 48px 28px;
+  min-height: calc(100vh - 64px);
+  box-sizing: border-box;
+  background: var(--main-bg);
+}
+
+/* main grid with right panel for small charts */
+.main-grid {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+.main-area {
+  flex: 1;
+}
+.right-panel {
+  width: 380px;
+  box-sizing: border-box;
+  padding-left: 12px;
+}
+.pie-card {
+  background: transparent;
+  padding: 10px 8px;
+  border-radius: 8px;
+  margin-bottom: 14px;
+}
+.pie-card.small h3 {
+  font-size: 15px;
+  margin: 0 0 10px 0;
+  color: var(--accent);
+}
+.pie-card.small canvas {
+  width: 100% !important;
+  height: 260px !important;
+}
+
+.controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+label {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+h1,
+h2 {
+  color: var(--accent);
+  margin: 0 0 8px 0;
+}
+
+#chart-wrap {
+  width: 100%;
+  max-height: 420px;
+  margin-bottom: 12px;
+}
+
+/* Tables */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-top: 12px;
+  color: var(--text);
+}
+th,
+td {
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  text-align: left;
+}
+th {
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--accent);
+  font-weight: 700;
+}
+td {
+  background: transparent;
+}
+
+.tab-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.small-stats {
+  color: var(--muted);
+}
+
+/* stat boxes for customers/products */
+.stat-boxes {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+.stat-box {
+  background: rgba(255, 255, 255, 0.02);
+  padding: 10px 12px;
+  border-radius: 8px;
+  min-width: 140px;
+}
+.stat-box .stat-title {
+  color: var(--muted);
+  font-size: 12px;
+}
+.stat-box .stat-value {
+  color: var(--accent);
+  font-size: 18px;
+  font-weight: 700;
+}
+.tab-header select {
+  margin-left: 8px;
+}
+
+/* customer-specific filter styling: make filter text black and background white for legibility */
+#tab-customers .tab-header input,
+#tab-customers .tab-header select {
+  color: #000;
+  background: #ffffff;
+  border-color: rgba(0, 0, 0, 0.12);
+}
+
+/* product-specific filter styling: match customers (black text on white) */
+#tab-products .tab-header input,
+#tab-products .tab-header select {
+  color: #000;
+  background: #ffffff;
+  border-color: rgba(0, 0, 0, 0.12);
+}
+
+/* Style for the 'Group by' label and select specifically */
+#group-label {
+  color: #ffffff;
+  margin-right: 6px;
+  display: inline-block;
+}
+#group_by {
+  color: #000;
+  background: #ffffff;
+  border-color: rgba(0, 0, 0, 0.12);
+}
+
+/* Buttons and inputs */
+button {
+  background: var(--accent);
+  color: var(--btn-text);
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+button:hover {
+  background: var(--accent-strong);
+}
+input,
+select {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  padding: 8px;
+  border-radius: 6px;
+}
+
+a,
+.accent {
+  color: var(--accent);
+}
+
+/* Tabs visibility */
+.tab {
+  display: none;
+}
+.tab.active {
+  display: block;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1000px) {
+  .main-grid {
+    flex-direction: column;
+  }
+  .right-panel {
+    width: 100%;
+    padding-left: 0;
+  }
+}
+@media (max-width: 800px) {
+  .sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    padding: 8px;
+  }
+  .main-content {
+    margin-left: 0;
+    padding-top: 12px;
+  }
+}
